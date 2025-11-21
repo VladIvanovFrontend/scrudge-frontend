@@ -1,0 +1,31 @@
+@import "~/styles/colors";
+
+.carousel-container {
+  max-width: 580px;
+}
+
+.landing-overview-carousel {
+  .slick-list {
+    padding: 8px;
+  }
+
+  .slick-arrow {
+    color: @primary;
+  }
+
+  .slick-slide {
+    padding: 16px;
+  }
+
+  .slick-dots {
+    li {
+      background: @primary;
+    }
+  }
+}
+
+@media (max-width: 568px) {
+  .carousel-container {
+    max-width: 390px;
+  }
+}

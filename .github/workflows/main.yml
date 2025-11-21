@@ -1,0 +1,24 @@
+name: Docker Image CICD
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: ["deploy"]
+
+jobs:
+  build:
+    runs-on: docker
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build the Docker image
+      run: docker build . --file Dockerfile --tag scrudge-front:latest
+    - name: Cleanup dangling
+      run: docker system prune -f
+  deploy:
+    runs-on: docker
+    needs: build
+    steps:
+      - name: Stop current compose
+        run: cd /offmarket && docker compose down -t 240
+      - name: Start new images
+        run: cd /offmarket && docker compose up -d
